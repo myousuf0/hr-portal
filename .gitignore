@@ -1,0 +1,19 @@
+# Environment
+.env
+# Uploads (stored under public/uploads, web-accessible)
+public/uploads/documents/*
+public/uploads/profiles/*
+public/uploads/payslips/*
+public/uploads/backups/*
+!public/uploads/documents/.gitkeep
+!public/uploads/profiles/.gitkeep
+!public/uploads/payslips/.gitkeep
+!public/uploads/backups/.gitkeep
+!public/uploads/.htaccess
+# Logs
+*.log
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

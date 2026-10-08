@@ -1,0 +1,6 @@
+# Block PHP execution inside uploads.
+php_flag engine off
+<FilesMatch "\.(php|phtml|php5|php7)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

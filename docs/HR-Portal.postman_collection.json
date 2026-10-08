@@ -1,0 +1,37 @@
+{
+  "info": {
+    "_postman_id": "hr-portal-api",
+    "name": "HR Portal API",
+    "description": "RESTful API for the HR Portal. Auth via Bearer token (set in Authorization tab).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost/hr-portal/api/index.php" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+  "item": [
+    { "name": "Get Me",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/me", "host": ["{{baseUrl}}"], "path": ["me"] } } },
+    { "name": "Today's Birthdays",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/birthdays", "host": ["{{baseUrl}}"], "path": ["birthdays"] } } },
+    { "name": "My Leaves",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/leaves", "host": ["{{baseUrl}}"], "path": ["leaves"] } } },
+    { "name": "Apply Leave",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"type\":\"annual\",\"from\":\"2026-01-05\",\"to\":\"2026-01-07\",\"reason\":\"Family trip\"}" },
+        "url": { "raw": "{{baseUrl}}/leaves", "host": ["{{baseUrl}}"], "path": ["leaves"] } } },
+    { "name": "My Balance",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/balance", "host": ["{{baseUrl}}"], "path": ["balance"] } } },
+    { "name": "My Attendance",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/attendance", "host": ["{{baseUrl}}"], "path": ["attendance"] } } },
+    { "name": "Check In",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": { "raw": "{{baseUrl}}/attendance/checkin", "host": ["{{baseUrl}}"], "path": ["attendance", "checkin"] } } },
+    { "name": "Announcements",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/announcements", "host": ["{{baseUrl}}"], "path": ["announcements"] } } },
+    { "name": "Notifications",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/notifications", "host": ["{{baseUrl}}"], "path": ["notifications"] } } }
+  ]
+}

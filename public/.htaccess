@@ -1,0 +1,33 @@
+# public/.htaccess
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # RewriteBase: uncomment and set only if the app is NOT in a subdirectory,
+    # e.g. RewriteBase / when deployed at domain root.
+    # RewriteBase /hr-portal/public/
+
+    # If the request is for an existing file/dir, serve it directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Otherwise route everything to index.php.
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Prevent access to sensitive files.
+<FilesMatch "\.(env|md|log|sql|json)$">
+    Require all denied
+</FilesMatch>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "DENY"
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# Upload size limits
+php_value upload_max_filesize 10M
+php_value post_max_size 12M
